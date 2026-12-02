@@ -9242,7 +9242,7 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 5,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-maDuAn: String",
 											"horizontalAlignment": 0
@@ -9260,7 +9260,7 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 20,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-tenDuAn: String",
 											"horizontalAlignment": 0
@@ -9278,17 +9278,53 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 35,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-kinhPhi: double",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGiNgUBYgdqoFs=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHqezxc+g="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf6Hntt9Rck="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 50,
+											"width": 149.95703125,
+											"height": 13,
+											"text": "+ngayBatDau: LocalDate",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGiNgUBYgdtdk4=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHqezxc+g="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf7YZtuFYbA="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 65,
+											"width": 149.95703125,
+											"height": 13,
+											"text": "+ngayKetThuc: LocalDate",
 											"horizontalAlignment": 0
 										}
 									],
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"width": 106.103515625,
-									"height": 53
+									"width": 159.95703125,
+									"height": 83
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -9302,6 +9338,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBYgdw400=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHqezyqCM="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf/D/NuN9SY="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 681.0400390625,
+											"height": 13,
+											"text": "+DuAn()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMHr+2Dy2I=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHqezyqCM="
@@ -9312,7 +9366,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getMaDuAn(): String",
@@ -9330,7 +9384,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setMaDuAn(maDuAn: String)",
@@ -9348,7 +9402,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getTenDuAn(): String",
@@ -9366,7 +9420,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setTenDuAn(tenDuAn: String)",
@@ -9384,7 +9438,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getKinhPhi(): double",
@@ -9402,7 +9456,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setKinhPhi(kinhPhi: double)",
@@ -9420,7 +9474,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getNgayBatDau(): MyDate",
@@ -9438,7 +9492,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setNgayBatDau(ngayBatDau: MyDate)",
@@ -9456,7 +9510,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 125,
+											"top": 140,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getNgayKetThuc(): MyDate",
@@ -9474,7 +9528,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 140,
+											"top": 155,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setNgayKetThuc(ngayKetThuc: MyDate)",
@@ -9492,7 +9546,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 155,
+											"top": 170,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "#kiemTraThoiGian(batDau: MyDate, ketThuc: MyDate): boolean",
@@ -9510,7 +9564,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 170,
+											"top": 185,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -9528,7 +9582,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 185,
+											"top": 200,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+toString(): String",
@@ -9539,7 +9593,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 691.0400390625,
-									"height": 203
+									"height": 218
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -9770,6 +9824,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBYgdzfq8=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHqez8YkY="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNgDPVduvZrI="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 1116.806640625,
+											"height": 13,
+											"text": "+DuAnPhanMem()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMHsO3AxdY=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHqez8YkY="
@@ -9780,7 +9852,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getCongNgheChinh(): String",
@@ -9798,7 +9870,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setCongNgheChinh(congNgheChinh: String)",
@@ -9816,7 +9888,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getSoLuongDev(): int",
@@ -9834,7 +9906,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setSoLuongDev(soLuongDev: int)",
@@ -9852,7 +9924,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getChiPhiLicense(): double",
@@ -9870,7 +9942,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setChiPhiLicense(chiPhiLicense: double)",
@@ -9888,7 +9960,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -9906,7 +9978,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+toString(): String",
@@ -9917,7 +9989,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 1126.806640625,
-									"height": 128
+									"height": 143
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -10148,6 +10220,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBYwd21oQ=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHqu0G6+s="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNgEgxdvHCM4="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 1113.90576171875,
+											"height": 13,
+											"text": "+DuAnXayDung()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMHsu3uVYo=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHqu0G6+s="
@@ -10158,7 +10248,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getDiaDiemThiCong(): String",
@@ -10176,7 +10266,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setDiaDiemThiCong(diaDiemThiCong: String)",
@@ -10194,7 +10284,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getDienTichM2(): double",
@@ -10212,7 +10302,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setDienTichM2(dienTichM2: double)",
@@ -10230,7 +10320,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getPhiVatLieu(): double",
@@ -10248,7 +10338,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setPhiVatLieu(phiVatLieu: double)",
@@ -10266,7 +10356,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -10284,7 +10374,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+toString(): String",
@@ -10295,7 +10385,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 1123.90576171875,
-									"height": 128
+									"height": 143
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -11301,7 +11391,7 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 5,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-maDuAn: String",
 											"horizontalAlignment": 0
@@ -11319,7 +11409,7 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 20,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-tenDuAn: String",
 											"horizontalAlignment": 0
@@ -11337,17 +11427,53 @@
 											"parentStyle": true,
 											"left": 5,
 											"top": 35,
-											"width": 96.103515625,
+											"width": 149.95703125,
 											"height": 13,
 											"text": "-kinhPhi: double",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGiNgUBZQd5Xk4=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHye5j8FQ="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf6Hntt9Rck="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 50,
+											"width": 149.95703125,
+											"height": 13,
+											"text": "+ngayBatDau: LocalDate",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGiNgUBZQd83+w=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHye5j8FQ="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf7YZtuFYbA="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 65,
+											"width": 149.95703125,
+											"height": 13,
+											"text": "+ngayKetThuc: LocalDate",
 											"horizontalAlignment": 0
 										}
 									],
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"width": 106.103515625,
-									"height": 53
+									"width": 159.95703125,
+									"height": 83
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -11361,6 +11487,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBZQd/kQk=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHye5kvkY="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNf/D/NuN9SY="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 681.0400390625,
+											"height": 13,
+											"text": "+DuAn()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMH0O8jI7c=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHye5kvkY="
@@ -11371,7 +11515,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getMaDuAn(): String",
@@ -11389,7 +11533,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setMaDuAn(maDuAn: String)",
@@ -11407,7 +11551,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getTenDuAn(): String",
@@ -11425,7 +11569,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setTenDuAn(tenDuAn: String)",
@@ -11443,7 +11587,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getKinhPhi(): double",
@@ -11461,7 +11605,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setKinhPhi(kinhPhi: double)",
@@ -11479,7 +11623,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getNgayBatDau(): MyDate",
@@ -11497,7 +11641,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setNgayBatDau(ngayBatDau: MyDate)",
@@ -11515,7 +11659,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 125,
+											"top": 140,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+getNgayKetThuc(): MyDate",
@@ -11533,7 +11677,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 140,
+											"top": 155,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+setNgayKetThuc(ngayKetThuc: MyDate)",
@@ -11551,7 +11695,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 155,
+											"top": 170,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "#kiemTraThoiGian(batDau: MyDate, ketThuc: MyDate): boolean",
@@ -11569,7 +11713,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 170,
+											"top": 185,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -11587,7 +11731,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 185,
+											"top": 200,
 											"width": 681.0400390625,
 											"height": 13,
 											"text": "+toString(): String",
@@ -11598,7 +11742,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 691.0400390625,
-									"height": 203
+									"height": 218
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -11829,6 +11973,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBZgeCUjg=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHyu5u//s="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNgDPVduvZrI="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 1116.806640625,
+											"height": 13,
+											"text": "+DuAnPhanMem()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMH0u9gjhU=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHyu5u//s="
@@ -11839,7 +12001,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getCongNgheChinh(): String",
@@ -11857,7 +12019,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setCongNgheChinh(congNgheChinh: String)",
@@ -11875,7 +12037,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getSoLuongDev(): int",
@@ -11893,7 +12055,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setSoLuongDev(soLuongDev: int)",
@@ -11911,7 +12073,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+getChiPhiLicense(): double",
@@ -11929,7 +12091,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+setChiPhiLicense(chiPhiLicense: double)",
@@ -11947,7 +12109,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -11965,7 +12127,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 1116.806640625,
 											"height": 13,
 											"text": "+toString(): String",
@@ -11976,7 +12138,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 1126.806640625,
-									"height": 128
+									"height": 143
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -12207,6 +12369,24 @@
 									"subViews": [
 										{
 											"_type": "UMLOperationView",
+											"_id": "AAAAAAGiNgUBZgeFOjY=",
+											"_parent": {
+												"$ref": "AAAAAAGiEeMHyu54Ncw="
+											},
+											"model": {
+												"$ref": "AAAAAAGiNgEgxdvHCM4="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 5,
+											"top": 5,
+											"width": 1113.90576171875,
+											"height": 13,
+											"text": "+DuAnXayDung()",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
 											"_id": "AAAAAAGiEeMH0++OOLs=",
 											"_parent": {
 												"$ref": "AAAAAAGiEeMHyu54Ncw="
@@ -12217,7 +12397,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 5,
+											"top": 20,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getDiaDiemThiCong(): String",
@@ -12235,7 +12415,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 20,
+											"top": 35,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setDiaDiemThiCong(diaDiemThiCong: String)",
@@ -12253,7 +12433,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 35,
+											"top": 50,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getDienTichM2(): double",
@@ -12271,7 +12451,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 50,
+											"top": 65,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setDienTichM2(dienTichM2: double)",
@@ -12289,7 +12469,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 65,
+											"top": 80,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+getPhiVatLieu(): double",
@@ -12307,7 +12487,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 80,
+											"top": 95,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+setPhiVatLieu(phiVatLieu: double)",
@@ -12325,7 +12505,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 95,
+											"top": 110,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+tinhTongChiPhi(): double",
@@ -12343,7 +12523,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 5,
-											"top": 110,
+											"top": 125,
 											"width": 1113.90576171875,
 											"height": 13,
 											"text": "+toString(): String",
@@ -12354,7 +12534,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"width": 1123.90576171875,
-									"height": 128
+									"height": 143
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
