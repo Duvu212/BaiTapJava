@@ -1,16 +1,19 @@
 package duan;
+
+import java.time.LocalDate;
+
 public class DuAnPhanMem extends DuAn {
     private String congNgheChinh;
     private int soLuongDev;
     private double chiPhiLicense;
 
     public DuAnPhanMem(String maDuAn, String tenDuAn, double kinhPhi,
-                       MyDate ngayBatDau, MyDate ngayKetThuc,
+                       LocalDate ngayBatDau, LocalDate ngayKetThuc,
                        String congNgheChinh, int soLuongDev, double chiPhiLicense) {
         super(maDuAn, tenDuAn, kinhPhi, ngayBatDau, ngayKetThuc);
+        setCongNgheChinh(congNgheChinh);
         setSoLuongDev(soLuongDev);
         setChiPhiLicense(chiPhiLicense);
-        this.congNgheChinh = congNgheChinh;
     }
 
     public String getCongNgheChinh() {
@@ -26,11 +29,10 @@ public class DuAnPhanMem extends DuAn {
     }
 
     public void setSoLuongDev(int soLuongDev) {
-        if (soLuongDev >= 0) {
-            this.soLuongDev = soLuongDev;
-        } else {
+        if (soLuongDev < 0) {
             throw new IllegalArgumentException("So luong lap trinh vien khong duoc am!");
         }
+        this.soLuongDev = soLuongDev;
     }
 
     public double getChiPhiLicense() {
@@ -38,11 +40,10 @@ public class DuAnPhanMem extends DuAn {
     }
 
     public void setChiPhiLicense(double chiPhiLicense) {
-        if (chiPhiLicense >= 0) {
-            this.chiPhiLicense = chiPhiLicense;
-        } else {
+        if (chiPhiLicense < 0) {
             throw new IllegalArgumentException("Chi phi ban quyen khong duoc am!");
         }
+        this.chiPhiLicense = chiPhiLicense;
     }
 
     @Override
@@ -52,16 +53,10 @@ public class DuAnPhanMem extends DuAn {
 
     @Override
     public String toString() {
-        return "DuAnPhanMem{" +
-                "maDuAn='" + getMaDuAn() + '\'' +
-                ", tenDuAn='" + getTenDuAn() + '\'' +
-                ", kinhPhiCoBan=" + getKinhPhi() +
-                ", chiPhiLicense=" + chiPhiLicense +
-                ", tongChiPhi=" + tinhTongChiPhi() +
-                ", congNgheChinh='" + congNgheChinh + '\'' +
-                ", soLuongDev=" + soLuongDev +
-                ", ngayBatDau=" + getNgayBatDau() +
-                ", ngayKetThuc=" + getNgayKetThuc() +
-                '}';
+        return "DuAnPhanMem{maDuAn='" + getMaDuAn() + "', tenDuAn='" + getTenDuAn()
+                + "', kinhPhiCoBan=" + getKinhPhi() + ", chiPhiLicense=" + chiPhiLicense
+                + ", tongChiPhi=" + tinhTongChiPhi() + ", congNgheChinh='" + congNgheChinh
+                + "', soLuongDev=" + soLuongDev + ", ngayBatDau=" + getNgayBatDau()
+                + ", ngayKetThuc=" + getNgayKetThuc() + "}";
     }
 }

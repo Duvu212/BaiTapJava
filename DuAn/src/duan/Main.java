@@ -1,33 +1,35 @@
 package duan;
+
+import java.time.LocalDate;
+
 public class Main {
     public static void main(String[] args) {
         DuAn pm = new DuAnPhanMem(
                 "PM01",
                 "He thong Quan ly Benh vien",
-                300000000,
-                new MyDate(2026, 2, 1),
-                new MyDate(2026, 10, 30),
+                120000000,
+                LocalDate.of(2026, 3, 1),
+                LocalDate.of(2026, 10, 30),
                 "Java Spring Boot & React",
-                8,
-                45000000
+                5,
+                25000000
         );
 
         DuAn xd = new DuAnXayDung(
                 "XD01",
                 "Khu Nha o Xa hoi Ha Noi",
-                1200000000,
-                new MyDate(2026, 3, 15),
-                new MyDate(2027, 6, 30),
+                500000000,
+                LocalDate.of(2026, 4, 15),
+                LocalDate.of(2026, 12, 20),
                 "Dong Anh, Ha Noi",
-                4500.0,
-                550000000
+                1500.0,
+                180000000
         );
 
-        DuAn[] danhSachDuAn = { pm, xd };
-
+        DuAn[] danhSachDuAn = {pm, xd};
         for (DuAn da : danhSachDuAn) {
             System.out.println(da);
-            System.out.println("-> Tong chi phi du kien: " + String.format("%,.0f", da.tinhTongChiPhi()) + " VND\n");
+            System.out.printf(" -> Tong chi phi du kien: %,.0f VND%n", da.tinhTongChiPhi());
         }
     }
 }

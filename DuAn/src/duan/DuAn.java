@@ -1,12 +1,16 @@
 package duan;
-public class DuAn {
+
+import java.time.LocalDate;
+
+public abstract class DuAn {
     private String maDuAn;
     private String tenDuAn;
     private double kinhPhi;
-    private MyDate ngayBatDau;
-    private MyDate ngayKetThuc;
+    private LocalDate ngayBatDau;
+    private LocalDate ngayKetThuc;
 
-    public DuAn(String maDuAn, String tenDuAn, double kinhPhi, MyDate ngayBatDau, MyDate ngayKetThuc) {
+    public DuAn(String maDuAn, String tenDuAn, double kinhPhi,
+                LocalDate ngayBatDau, LocalDate ngayKetThuc) {
         if (kinhPhi < 0) {
             throw new IllegalArgumentException("Kinh phi khong duoc am!");
         }
@@ -18,6 +22,13 @@ public class DuAn {
         this.kinhPhi = kinhPhi;
         this.ngayBatDau = ngayBatDau;
         this.ngayKetThuc = ngayKetThuc;
+    }
+
+    protected boolean kiemTraThoiGian(LocalDate batDau, LocalDate ketThuc) {
+        if (batDau == null || ketThuc == null) {
+            return false;
+        }
+        return !ketThuc.isBefore(batDau);
     }
 
     public String getMaDuAn() {
@@ -41,56 +52,45 @@ public class DuAn {
     }
 
     public void setKinhPhi(double kinhPhi) {
-        if (kinhPhi >= 0) {
-            this.kinhPhi = kinhPhi;
-        } else {
+        if (kinhPhi < 0) {
             throw new IllegalArgumentException("Kinh phi khong duoc am!");
         }
+        this.kinhPhi = kinhPhi;
     }
 
-    public MyDate getNgayBatDau() {
+    public LocalDate getNgayBatDau() {
         return ngayBatDau;
     }
 
-    public void setNgayBatDau(MyDate ngayBatDau) {
-        if (kiemTraThoiGian(ngayBatDau, this.ngayKetThuc)) {
-            this.ngayBatDau = ngayBatDau;
-        } else {
+    public void setNgayBatDau(LocalDate ngayBatDau) {
+        if (ngayBatDau == null) {
+            throw new IllegalArgumentException("Ngay bat dau khong duoc rong!");
+        }
+        if (this.ngayKetThuc != null && ngayBatDau.isAfter(this.ngayKetThuc)) {
             throw new IllegalArgumentException("Ngay bat dau khong duoc lon hon ngay ket thuc!");
         }
+        this.ngayBatDau = ngayBatDau;
     }
 
-    public MyDate getNgayKetThuc() {
+    public LocalDate getNgayKetThuc() {
         return ngayKetThuc;
     }
 
-    public void setNgayKetThuc(MyDate ngayKetThuc) {
-        if (kiemTraThoiGian(this.ngayBatDau, ngayKetThuc)) {
-            this.ngayKetThuc = ngayKetThuc;
-        } else {
+    public void setNgayKetThuc(LocalDate ngayKetThuc) {
+        if (ngayKetThuc == null) {
+            throw new IllegalArgumentException("Ngay ket thuc khong duoc rong!");
+        }
+        if (this.ngayBatDau != null && ngayKetThuc.isBefore(this.ngayBatDau)) {
             throw new IllegalArgumentException("Ngay ket thuc khong duoc nho hon ngay bat dau!");
         }
+        this.ngayKetThuc = ngayKetThuc;
     }
 
-    protected boolean kiemTraThoiGian(MyDate batDau, MyDate ketThuc) {
-        if (batDau == null || ketThuc == null) {
-            return false;
-        }
-        return batDau.compareTo(ketThuc) <= 0;
-    }
-
-    public double tinhTongChiPhi() {
-        return kinhPhi;
-    }
+    public abstract double tinhTongChiPhi();
 
     @Override
     public String toString() {
-        return "DuAn{" +
-                "maDuAn='" + maDuAn + '\'' +
-                ", tenDuAn='" + tenDuAn + '\'' +
-                ", kinhPhi=" + kinhPhi +
-                ", ngayBatDau=" + ngayBatDau +
-                ", ngayKetThuc=" + ngayKetThuc +
-                '}';
+        return "DuAn{maDuAn='" + maDuAn + "', tenDuAn='" + tenDuAn + "', kinhPhi=" + kinhPhi
+                + ", ngayBatDau=" + ngayBatDau + ", ngayKetThuc=" + ngayKetThuc + "}";
     }
 }
