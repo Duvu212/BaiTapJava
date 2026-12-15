@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         DuAn pm = new DuAnPhanMem(
                 "PM01",
-                "Hệ thống quản lý bệnh viện",
+                "He thong Quan ly Benh vien",
                 120000000,
                 LocalDate.of(2026, 3, 1),
                 LocalDate.of(2026, 10, 30),
@@ -17,21 +17,19 @@ public class Main {
 
         DuAn xd = new DuAnXayDung(
                 "XD01",
-                "Khu nhà ở xã hội Hà Nội",
+                "Khu Nha o Xa hoi Ha Noi",
                 500000000,
                 LocalDate.of(2026, 4, 15),
                 LocalDate.of(2026, 12, 20),
-                "Đông Anh, Hà Nội",
+                "Dong Anh, Ha Noi",
                 1500.0,
                 180000000
         );
 
         DuAn[] danhSachDuAn = {pm, xd};
-        System.out.println("\nTH1 | Kế thừa và đa hình");
-        System.out.println("Tổng chi phí = kinh phí gốc + phí bản quyền hoặc phí vật liệu.");
         for (DuAn da : danhSachDuAn) {
-            System.out.println();
             System.out.println(da);
+            System.out.printf(" -> Tong chi phi du kien: %,.0f VND%n", da.tinhTongChiPhi());
         }
     }
 }

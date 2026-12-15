@@ -1,7 +1,5 @@
 package duan;
 
-import static common.Format.*;
-
 import java.time.LocalDate;
 
 public class DuAnXayDung extends DuAn {
@@ -22,17 +20,17 @@ public class DuAnXayDung extends DuAn {
         return diaDiemThiCong;
     }
 
-    public final void setDiaDiemThiCong(String diaDiemThiCong) {
-        this.diaDiemThiCong = text(diaDiemThiCong, "Địa điểm");
+    public void setDiaDiemThiCong(String diaDiemThiCong) {
+        this.diaDiemThiCong = diaDiemThiCong;
     }
 
     public double getDienTichM2() {
         return dienTichM2;
     }
 
-    public final void setDienTichM2(double dienTichM2) {
-        if (!Double.isFinite(dienTichM2) || dienTichM2 <= 0) {
-            throw new IllegalArgumentException("Diện tích phải lớn hơn 0!");
+    public void setDienTichM2(double dienTichM2) {
+        if (dienTichM2 <= 0) {
+            throw new IllegalArgumentException("Dien tich phai lon hon 0!");
         }
         this.dienTichM2 = dienTichM2;
     }
@@ -41,9 +39,9 @@ public class DuAnXayDung extends DuAn {
         return phiVatLieu;
     }
 
-    public final void setPhiVatLieu(double phiVatLieu) {
-        if (!Double.isFinite(phiVatLieu) || phiVatLieu < 0) {
-            throw new IllegalArgumentException("Phí vật liệu không được âm!");
+    public void setPhiVatLieu(double phiVatLieu) {
+        if (phiVatLieu < 0) {
+            throw new IllegalArgumentException("Phi vat lieu khong duoc am!");
         }
         this.phiVatLieu = phiVatLieu;
     }
@@ -55,9 +53,10 @@ public class DuAnXayDung extends DuAn {
 
     @Override
     public String toString() {
-        return "[XÂY DỰNG] " + super.toString()
-                + "\n  Địa điểm        " + diaDiemThiCong + " | " + number(dienTichM2) + " m²"
-                + "\n  Phí vật liệu    " + money(phiVatLieu)
-                + "\n  TỔNG CHI PHÍ    " + money(tinhTongChiPhi());
+        return "DuAnXayDung{maDuAn='" + getMaDuAn() + "', tenDuAn='" + getTenDuAn()
+                + "', kinhPhiCoBan=" + getKinhPhi() + ", phiVatLieu=" + phiVatLieu
+                + ", tongChiPhi=" + tinhTongChiPhi() + ", diaDiemThiCong='" + diaDiemThiCong
+                + "', dienTichM2=" + dienTichM2 + ", ngayBatDau=" + getNgayBatDau()
+                + ", ngayKetThuc=" + getNgayKetThuc() + "}";
     }
 }

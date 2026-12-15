@@ -1,7 +1,5 @@
 package duan;
 
-import static common.Format.*;
-
 import java.time.LocalDate;
 
 public abstract class DuAn {
@@ -13,17 +11,20 @@ public abstract class DuAn {
 
     public DuAn(String maDuAn, String tenDuAn, double kinhPhi,
                 LocalDate ngayBatDau, LocalDate ngayKetThuc) {
-        if (!kiemTraThoiGian(ngayBatDau, ngayKetThuc)) {
-            throw new IllegalArgumentException("Ngày kết thúc phải sau hoặc bằng ngày bắt đầu!");
+        if (kinhPhi < 0) {
+            throw new IllegalArgumentException("Kinh phi khong duoc am!");
         }
-        setMaDuAn(maDuAn);
-        setTenDuAn(tenDuAn);
-        setKinhPhi(kinhPhi);
+        if (!kiemTraThoiGian(ngayBatDau, ngayKetThuc)) {
+            throw new IllegalArgumentException("Ngay ket thuc phai sau hoac bang ngay bat dau!");
+        }
+        this.maDuAn = maDuAn;
+        this.tenDuAn = tenDuAn;
+        this.kinhPhi = kinhPhi;
         this.ngayBatDau = ngayBatDau;
         this.ngayKetThuc = ngayKetThuc;
     }
 
-    protected final boolean kiemTraThoiGian(LocalDate batDau, LocalDate ketThuc) {
+    protected boolean kiemTraThoiGian(LocalDate batDau, LocalDate ketThuc) {
         if (batDau == null || ketThuc == null) {
             return false;
         }
@@ -34,25 +35,25 @@ public abstract class DuAn {
         return maDuAn;
     }
 
-    public final void setMaDuAn(String maDuAn) {
-        this.maDuAn = text(maDuAn, "Mã dự án");
+    public void setMaDuAn(String maDuAn) {
+        this.maDuAn = maDuAn;
     }
 
     public String getTenDuAn() {
         return tenDuAn;
     }
 
-    public final void setTenDuAn(String tenDuAn) {
-        this.tenDuAn = text(tenDuAn, "Tên dự án");
+    public void setTenDuAn(String tenDuAn) {
+        this.tenDuAn = tenDuAn;
     }
 
     public double getKinhPhi() {
         return kinhPhi;
     }
 
-    public final void setKinhPhi(double kinhPhi) {
-        if (!Double.isFinite(kinhPhi) || kinhPhi < 0) {
-            throw new IllegalArgumentException("Kinh phí không được âm!");
+    public void setKinhPhi(double kinhPhi) {
+        if (kinhPhi < 0) {
+            throw new IllegalArgumentException("Kinh phi khong duoc am!");
         }
         this.kinhPhi = kinhPhi;
     }
@@ -61,12 +62,12 @@ public abstract class DuAn {
         return ngayBatDau;
     }
 
-    public final void setNgayBatDau(LocalDate ngayBatDau) {
+    public void setNgayBatDau(LocalDate ngayBatDau) {
         if (ngayBatDau == null) {
-            throw new IllegalArgumentException("Ngày bắt đầu không được trống!");
+            throw new IllegalArgumentException("Ngay bat dau khong duoc rong!");
         }
         if (this.ngayKetThuc != null && ngayBatDau.isAfter(this.ngayKetThuc)) {
-            throw new IllegalArgumentException("Ngày bắt đầu không được sau ngày kết thúc!");
+            throw new IllegalArgumentException("Ngay bat dau khong duoc lon hon ngay ket thuc!");
         }
         this.ngayBatDau = ngayBatDau;
     }
@@ -75,12 +76,12 @@ public abstract class DuAn {
         return ngayKetThuc;
     }
 
-    public final void setNgayKetThuc(LocalDate ngayKetThuc) {
+    public void setNgayKetThuc(LocalDate ngayKetThuc) {
         if (ngayKetThuc == null) {
-            throw new IllegalArgumentException("Ngày kết thúc không được trống!");
+            throw new IllegalArgumentException("Ngay ket thuc khong duoc rong!");
         }
         if (this.ngayBatDau != null && ngayKetThuc.isBefore(this.ngayBatDau)) {
-            throw new IllegalArgumentException("Ngày kết thúc không được trước ngày bắt đầu!");
+            throw new IllegalArgumentException("Ngay ket thuc khong duoc nho hon ngay bat dau!");
         }
         this.ngayKetThuc = ngayKetThuc;
     }
@@ -89,8 +90,7 @@ public abstract class DuAn {
 
     @Override
     public String toString() {
-        return maDuAn + " | " + tenDuAn
-                + "\n  Thời gian       " + ngayBatDau.format(DATE) + " đến " + ngayKetThuc.format(DATE)
-                + "\n  Kinh phí gốc    " + money(kinhPhi);
+        return "DuAn{maDuAn='" + maDuAn + "', tenDuAn='" + tenDuAn + "', kinhPhi=" + kinhPhi
+                + ", ngayBatDau=" + ngayBatDau + ", ngayKetThuc=" + ngayKetThuc + "}";
     }
 }

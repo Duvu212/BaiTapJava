@@ -1,13 +1,14 @@
 package th3;
 
-import static common.Format.*;
-
 public class DuAnXayDung extends DuAn {
     private static final long serialVersionUID = 1L;
 
     private String diaDiemThiCong;
     private double dienTichM2;
     private double phiVatLieu;
+
+    public DuAnXayDung() {
+    }
 
     public DuAnXayDung(
         String maDuAn,
@@ -18,7 +19,7 @@ public class DuAnXayDung extends DuAn {
         String diaDiemThiCong,
         double dienTichM2,
         double phiVatLieu
-    ) {
+    ) throws Exception {
         super(maDuAn, tenDuAn, kinhPhi, ngayBatDau, ngayKetThuc);
         setDiaDiemThiCong(diaDiemThiCong);
         setDienTichM2(dienTichM2);
@@ -29,17 +30,20 @@ public class DuAnXayDung extends DuAn {
         return diaDiemThiCong;
     }
 
-    public final void setDiaDiemThiCong(String diaDiemThiCong) {
-        this.diaDiemThiCong = text(diaDiemThiCong, "Địa điểm");
+    public void setDiaDiemThiCong(String diaDiemThiCong) throws Exception {
+        if (diaDiemThiCong == null || diaDiemThiCong.trim().isEmpty()) {
+            throw new Exception("Dia diem thi cong khong duoc de trong.");
+        }
+        this.diaDiemThiCong = diaDiemThiCong.trim();
     }
 
     public double getDienTichM2() {
         return dienTichM2;
     }
 
-    public final void setDienTichM2(double dienTichM2) {
-        if (!Double.isFinite(dienTichM2) || dienTichM2 <= 0) {
-            throw new IllegalArgumentException("Diện tích phải > 0.");
+    public void setDienTichM2(double dienTichM2) throws Exception {
+        if (dienTichM2 <= 0) {
+            throw new Exception("Dien tich phai > 0.");
         }
         this.dienTichM2 = dienTichM2;
     }
@@ -48,9 +52,9 @@ public class DuAnXayDung extends DuAn {
         return phiVatLieu;
     }
 
-    public final void setPhiVatLieu(double phiVatLieu) {
-        if (!Double.isFinite(phiVatLieu) || phiVatLieu < 0) {
-            throw new IllegalArgumentException("Phí vật liệu phải >= 0.");
+    public void setPhiVatLieu(double phiVatLieu) throws Exception {
+        if (phiVatLieu < 0) {
+            throw new Exception("Phi vat lieu phai >= 0.");
         }
         this.phiVatLieu = phiVatLieu;
     }
@@ -58,18 +62,18 @@ public class DuAnXayDung extends DuAn {
     @Override
     public double tinhTongChiPhi() {
         // Ví dụ công thức: kinh phí gốc + phí vật liệu + chi phí theo diện tích
-        return getKinhPhi() + phiVatLieu + (dienTichM2 * 200.0);
+        return kinhPhi + phiVatLieu + (dienTichM2 * 200.0);
     }
 
     @Override
     public String toDataString() {
         return String.join("|",
             "XD",
-            getMaDuAn(),
-            getTenDuAn(),
-            String.valueOf(getKinhPhi()),
-            getNgayBatDau(),
-            getNgayKetThuc(),
+            maDuAn,
+            tenDuAn,
+            String.valueOf(kinhPhi),
+            ngayBatDau,
+            ngayKetThuc,
             diaDiemThiCong,
             String.valueOf(dienTichM2),
             String.valueOf(phiVatLieu)
@@ -78,10 +82,7 @@ public class DuAnXayDung extends DuAn {
 
     @Override
     public String toString() {
-        return "[XÂY DỰNG] " + super.toString()
-                + "\n  Địa điểm        " + diaDiemThiCong + " | " + number(dienTichM2) + " m²"
-                + "\n  Phí vật liệu    " + money(phiVatLieu)
-                + "\n  Theo diện tích  " + number(dienTichM2) + " × " + money(200) + " = " + money(dienTichM2 * 200)
-                + "\n  TỔNG CHI PHÍ    " + money(tinhTongChiPhi());
+        return "[Xay Dung] " + super.toString()
+            + String.format(" | Dia diem: %s | Dien tich: %.2f m2 | Vat lieu: %.2f", diaDiemThiCong, dienTichM2, phiVatLieu);
     }
 }

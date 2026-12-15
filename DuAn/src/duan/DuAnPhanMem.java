@@ -1,7 +1,5 @@
 package duan;
 
-import static common.Format.*;
-
 import java.time.LocalDate;
 
 public class DuAnPhanMem extends DuAn {
@@ -22,17 +20,17 @@ public class DuAnPhanMem extends DuAn {
         return congNgheChinh;
     }
 
-    public final void setCongNgheChinh(String congNgheChinh) {
-        this.congNgheChinh = text(congNgheChinh, "Công nghệ");
+    public void setCongNgheChinh(String congNgheChinh) {
+        this.congNgheChinh = congNgheChinh;
     }
 
     public int getSoLuongDev() {
         return soLuongDev;
     }
 
-    public final void setSoLuongDev(int soLuongDev) {
+    public void setSoLuongDev(int soLuongDev) {
         if (soLuongDev < 0) {
-            throw new IllegalArgumentException("Số lập trình viên không được âm!");
+            throw new IllegalArgumentException("So luong lap trinh vien khong duoc am!");
         }
         this.soLuongDev = soLuongDev;
     }
@@ -41,9 +39,9 @@ public class DuAnPhanMem extends DuAn {
         return chiPhiLicense;
     }
 
-    public final void setChiPhiLicense(double chiPhiLicense) {
-        if (!Double.isFinite(chiPhiLicense) || chiPhiLicense < 0) {
-            throw new IllegalArgumentException("Phí bản quyền không được âm!");
+    public void setChiPhiLicense(double chiPhiLicense) {
+        if (chiPhiLicense < 0) {
+            throw new IllegalArgumentException("Chi phi ban quyen khong duoc am!");
         }
         this.chiPhiLicense = chiPhiLicense;
     }
@@ -55,9 +53,10 @@ public class DuAnPhanMem extends DuAn {
 
     @Override
     public String toString() {
-        return "[PHẦN MỀM] " + super.toString()
-                + "\n  Công nghệ       " + congNgheChinh + " | " + number(soLuongDev) + " lập trình viên"
-                + "\n  Phí bản quyền   " + money(chiPhiLicense)
-                + "\n  TỔNG CHI PHÍ    " + money(tinhTongChiPhi());
+        return "DuAnPhanMem{maDuAn='" + getMaDuAn() + "', tenDuAn='" + getTenDuAn()
+                + "', kinhPhiCoBan=" + getKinhPhi() + ", chiPhiLicense=" + chiPhiLicense
+                + ", tongChiPhi=" + tinhTongChiPhi() + ", congNgheChinh='" + congNgheChinh
+                + "', soLuongDev=" + soLuongDev + ", ngayBatDau=" + getNgayBatDau()
+                + ", ngayKetThuc=" + getNgayKetThuc() + "}";
     }
 }

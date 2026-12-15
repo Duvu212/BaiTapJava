@@ -1,7 +1,5 @@
 package TH2;
 
-import static common.Format.*;
-
 import java.time.LocalDate;
 
 public class DuAnPhanMem extends DuAn {
@@ -22,17 +20,20 @@ public class DuAnPhanMem extends DuAn {
         return congNgheChinh;
     }
 
-    public final void setCongNgheChinh(String congNgheChinh) {
-        this.congNgheChinh = text(congNgheChinh, "Công nghệ");
+    public void setCongNgheChinh(String congNgheChinh) {
+        if (congNgheChinh == null || congNgheChinh.trim().isEmpty()) {
+            throw new IllegalArgumentException("Cong nghe chinh khong duoc de trong!");
+        }
+        this.congNgheChinh = congNgheChinh.trim();
     }
 
     public int getSoLuongDev() {
         return soLuongDev;
     }
 
-    public final void setSoLuongDev(int soLuongDev) {
+    public void setSoLuongDev(int soLuongDev) {
         if (soLuongDev < 0) {
-            throw new IllegalArgumentException("Số lập trình viên không được âm!");
+            throw new IllegalArgumentException("So luong lap trinh vien khong duoc am!");
         }
         this.soLuongDev = soLuongDev;
     }
@@ -41,9 +42,9 @@ public class DuAnPhanMem extends DuAn {
         return chiPhiLicense;
     }
 
-    public final void setChiPhiLicense(double chiPhiLicense) {
-        if (!Double.isFinite(chiPhiLicense) || chiPhiLicense < 0) {
-            throw new IllegalArgumentException("Phí bản quyền không được âm!");
+    public void setChiPhiLicense(double chiPhiLicense) {
+        if (chiPhiLicense < 0) {
+            throw new IllegalArgumentException("Chi phi ban quyen khong duoc am!");
         }
         this.chiPhiLicense = chiPhiLicense;
     }
@@ -62,10 +63,15 @@ public class DuAnPhanMem extends DuAn {
     }
 
     @Override
+    public void hienThiThongTin() {
+        System.out.printf("[Phan Mem] %s - %s | %s -> %s | Tong chi phi: %,.0f VND%n",
+                getMaDuAn(), getTenDuAn(), formatDate(getNgayBatDau()), formatDate(getNgayKetThuc()), tinhTongChiPhi());
+    }
+
+    @Override
     public String toString() {
-        return "[PHẦN MỀM] " + super.toString()
-                + "\n  Công nghệ       " + congNgheChinh + " | " + number(soLuongDev) + " lập trình viên"
-                + "\n  Phí bản quyền   " + money(chiPhiLicense)
-                + "\n  TỔNG CHI PHÍ    " + money(tinhTongChiPhi());
+        return "[Phan Mem] " + getMaDuAn() + " - " + getTenDuAn()
+                + " | " + formatDate(getNgayBatDau()) + " -> " + formatDate(getNgayKetThuc())
+                + " | Tong chi phi: " + String.format("%,.0f", tinhTongChiPhi()) + " VND";
     }
 }
