@@ -1,14 +1,13 @@
 package th3;
 
+import static common.Format.*;
+
 public class DuAnPhanMem extends DuAn {
     private static final long serialVersionUID = 1L;
 
     private String congNgheChinh;
     private int soLuongDev;
     private double chiPhiLicense;
-
-    public DuAnPhanMem() {
-    }
 
     public DuAnPhanMem(
         String maDuAn,
@@ -19,7 +18,7 @@ public class DuAnPhanMem extends DuAn {
         String congNgheChinh,
         int soLuongDev,
         double chiPhiLicense
-    ) throws Exception {
+    ) {
         super(maDuAn, tenDuAn, kinhPhi, ngayBatDau, ngayKetThuc);
         setCongNgheChinh(congNgheChinh);
         setSoLuongDev(soLuongDev);
@@ -30,20 +29,17 @@ public class DuAnPhanMem extends DuAn {
         return congNgheChinh;
     }
 
-    public void setCongNgheChinh(String congNgheChinh) throws Exception {
-        if (congNgheChinh == null || congNgheChinh.trim().isEmpty()) {
-            throw new Exception("Cong nghe chinh khong duoc de trong.");
-        }
-        this.congNgheChinh = congNgheChinh.trim();
+    public final void setCongNgheChinh(String congNgheChinh) {
+        this.congNgheChinh = text(congNgheChinh, "Công nghệ");
     }
 
     public int getSoLuongDev() {
         return soLuongDev;
     }
 
-    public void setSoLuongDev(int soLuongDev) throws Exception {
+    public final void setSoLuongDev(int soLuongDev) {
         if (soLuongDev < 0) {
-            throw new Exception("So luong dev phai >= 0.");
+            throw new IllegalArgumentException("Số lập trình viên phải >= 0.");
         }
         this.soLuongDev = soLuongDev;
     }
@@ -52,9 +48,9 @@ public class DuAnPhanMem extends DuAn {
         return chiPhiLicense;
     }
 
-    public void setChiPhiLicense(double chiPhiLicense) throws Exception {
-        if (chiPhiLicense < 0) {
-            throw new Exception("Chi phi license phai >= 0.");
+    public final void setChiPhiLicense(double chiPhiLicense) {
+        if (!Double.isFinite(chiPhiLicense) || chiPhiLicense < 0) {
+            throw new IllegalArgumentException("Phí bản quyền phải >= 0.");
         }
         this.chiPhiLicense = chiPhiLicense;
     }
@@ -62,18 +58,18 @@ public class DuAnPhanMem extends DuAn {
     @Override
     public double tinhTongChiPhi() {
         // Ví dụ công thức: kinh phí gốc + chi phí license + phụ phí nhân sự
-        return kinhPhi + chiPhiLicense + (soLuongDev * 5000.0);
+        return getKinhPhi() + chiPhiLicense + (soLuongDev * 5000.0);
     }
 
     @Override
     public String toDataString() {
         return String.join("|",
             "PM",
-            maDuAn,
-            tenDuAn,
-            String.valueOf(kinhPhi),
-            ngayBatDau,
-            ngayKetThuc,
+            getMaDuAn(),
+            getTenDuAn(),
+            String.valueOf(getKinhPhi()),
+            getNgayBatDau(),
+            getNgayKetThuc(),
             congNgheChinh,
             String.valueOf(soLuongDev),
             String.valueOf(chiPhiLicense)
@@ -82,7 +78,10 @@ public class DuAnPhanMem extends DuAn {
 
     @Override
     public String toString() {
-        return "[Phan Mem] " + super.toString()
-            + String.format(" | Cong nghe: %s | Dev: %d | License: %.2f", congNgheChinh, soLuongDev, chiPhiLicense);
+        return "[PHẦN MỀM] " + super.toString()
+                + "\n  Công nghệ       " + congNgheChinh + " | " + number(soLuongDev) + " lập trình viên"
+                + "\n  Phí bản quyền   " + money(chiPhiLicense)
+                + "\n  Nhân công       " + number(soLuongDev) + " × " + money(5000) + " = " + money(soLuongDev * 5000.0)
+                + "\n  TỔNG CHI PHÍ    " + money(tinhTongChiPhi());
     }
 }

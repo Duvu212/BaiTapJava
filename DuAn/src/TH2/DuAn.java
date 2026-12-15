@@ -1,5 +1,7 @@
 package TH2;
 
+import static common.Format.*;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -18,13 +20,13 @@ public abstract class DuAn implements IAction {
         setTenDuAn(tenDuAn);
         setKinhPhi(kinhPhi);
         if (!kiemTraThoiGian(ngayBatDau, ngayKetThuc)) {
-            throw new IllegalArgumentException("Ngay ket thuc phai sau hoac bang ngay bat dau!");
+            throw new IllegalArgumentException("Ngày kết thúc phải sau hoặc bằng ngày bắt đầu!");
         }
         this.ngayBatDau = ngayBatDau;
         this.ngayKetThuc = ngayKetThuc;
     }
 
-    protected boolean kiemTraThoiGian(LocalDate batDau, LocalDate ketThuc) {
+    protected final boolean kiemTraThoiGian(LocalDate batDau, LocalDate ketThuc) {
         if (batDau == null || ketThuc == null) {
             return false;
         }
@@ -52,31 +54,25 @@ public abstract class DuAn implements IAction {
         return maDuAn;
     }
 
-    public void setMaDuAn(String maDuAn) {
-        if (maDuAn == null || maDuAn.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ma du an khong duoc de trong!");
-        }
-        this.maDuAn = maDuAn.trim();
+    public final void setMaDuAn(String maDuAn) {
+        this.maDuAn = text(maDuAn, "Mã dự án");
     }
 
     public String getTenDuAn() {
         return tenDuAn;
     }
 
-    public void setTenDuAn(String tenDuAn) {
-        if (tenDuAn == null || tenDuAn.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ten du an khong duoc de trong!");
-        }
-        this.tenDuAn = tenDuAn.trim();
+    public final void setTenDuAn(String tenDuAn) {
+        this.tenDuAn = text(tenDuAn, "Tên dự án");
     }
 
     public double getKinhPhi() {
         return kinhPhi;
     }
 
-    public void setKinhPhi(double kinhPhi) {
-        if (kinhPhi < 0) {
-            throw new IllegalArgumentException("Kinh phi khong duoc am!");
+    public final void setKinhPhi(double kinhPhi) {
+        if (!Double.isFinite(kinhPhi) || kinhPhi < 0) {
+            throw new IllegalArgumentException("Kinh phí không được âm!");
         }
         this.kinhPhi = kinhPhi;
     }
@@ -85,12 +81,12 @@ public abstract class DuAn implements IAction {
         return ngayBatDau;
     }
 
-    public void setNgayBatDau(LocalDate ngayBatDau) {
+    public final void setNgayBatDau(LocalDate ngayBatDau) {
         if (ngayBatDau == null) {
-            throw new IllegalArgumentException("Ngay bat dau khong duoc rong!");
+            throw new IllegalArgumentException("Ngày bắt đầu không được trống!");
         }
         if (this.ngayKetThuc != null && ngayBatDau.isAfter(this.ngayKetThuc)) {
-            throw new IllegalArgumentException("Ngay bat dau khong duoc lon hon ngay ket thuc!");
+            throw new IllegalArgumentException("Ngày bắt đầu không được sau ngày kết thúc!");
         }
         this.ngayBatDau = ngayBatDau;
     }
@@ -99,12 +95,12 @@ public abstract class DuAn implements IAction {
         return ngayKetThuc;
     }
 
-    public void setNgayKetThuc(LocalDate ngayKetThuc) {
+    public final void setNgayKetThuc(LocalDate ngayKetThuc) {
         if (ngayKetThuc == null) {
-            throw new IllegalArgumentException("Ngay ket thuc khong duoc rong!");
+            throw new IllegalArgumentException("Ngày kết thúc không được trống!");
         }
         if (this.ngayBatDau != null && ngayKetThuc.isBefore(this.ngayBatDau)) {
-            throw new IllegalArgumentException("Ngay ket thuc khong duoc nho hon ngay bat dau!");
+            throw new IllegalArgumentException("Ngày kết thúc không được trước ngày bắt đầu!");
         }
         this.ngayKetThuc = ngayKetThuc;
     }
@@ -114,6 +110,8 @@ public abstract class DuAn implements IAction {
 
     @Override
     public String toString() {
-        return maDuAn + " - " + tenDuAn + " | " + formatDate(ngayBatDau) + " -> " + formatDate(ngayKetThuc);
+        return maDuAn + " | " + tenDuAn
+                + "\n  Thời gian       " + formatDate(ngayBatDau) + " đến " + formatDate(ngayKetThuc)
+                + "\n  Kinh phí gốc    " + money(kinhPhi);
     }
 }
