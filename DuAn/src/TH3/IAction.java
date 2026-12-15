@@ -1,4 +1,4 @@
-package th3;
+package TH3;
 
 public interface IAction {
     void save(String fileName, boolean isText) throws Exception;

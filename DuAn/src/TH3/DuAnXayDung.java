@@ -1,4 +1,4 @@
-package th3;
+package TH3;
 
 public class DuAnXayDung extends DuAn {
     private static final long serialVersionUID = 1L;

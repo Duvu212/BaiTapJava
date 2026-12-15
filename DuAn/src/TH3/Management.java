@@ -1,4 +1,4 @@
-package th3;
+package TH3;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
